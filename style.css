@@ -1,0 +1,88 @@
+/* ===== 24 días de magia para Nina — estilos ===== */
+:root{--cherry:#c8283c;--pink:#ffc2d6;--rose:#ff8fb3;--snow:#fff8fb;--gold:#f4c95d;--night:#1b1030;--night2:#3a1650}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Lora,Georgia,serif;color:var(--snow);background:linear-gradient(#120a24,var(--night2) 70%,#6b2a5c);overflow-x:hidden}
+#snow{position:fixed;inset:0;z-index:60;pointer-events:none}
+.hidden{display:none!important}
+.screen{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.btn{font:600 1.3rem 'Dancing Script',cursive;background:linear-gradient(var(--rose),var(--cherry));color:#fff;border:0;border-radius:40px;padding:12px 34px;cursor:pointer;box-shadow:0 0 22px #ff8fb399;transition:transform .2s}
+.btn:hover{transform:scale(1.07)}
+/* Bienvenida */
+.moon{position:absolute;top:6%;right:12%;width:70px;height:70px;border-radius:50%;background:#fff6d6;box-shadow:0 0 50px 12px #ffe9a366}
+.scene{position:absolute;bottom:14%;display:flex;align-items:flex-end;gap:10px;font-size:clamp(3rem,10vw,6rem);filter:drop-shadow(0 0 18px #ffcf6d);animation:glow 2.5s infinite alternate}
+.scene .house{font-size:1.5em}.scene .t2{font-size:.8em}
+.ground{position:absolute;bottom:0;left:0;right:0;height:18%;background:linear-gradient(#fff,#e9d6ee)}
+@keyframes glow{to{filter:drop-shadow(0 0 34px #ffb347)}}
+.introtext{position:relative;z-index:2;max-width:640px;margin-top:-8vh}
+.introtext h1{font:600 clamp(1.8rem,6vw,3.2rem)/1.2 'Dancing Script',cursive;color:var(--pink);text-shadow:0 0 18px var(--rose)}
+.introtext p{margin:18px 0 24px;line-height:1.7;font-style:italic}
+.s1,.s2,.s3{opacity:0;animation:fade 2s forwards}.s1{animation-delay:1s}.s2{animation-delay:4s}.s3{animation-delay:7s}
+@keyframes fade{to{opacity:1}}
+/* Calendario */
+#cal{justify-content:flex-start;padding-bottom:80px}
+#cal h2{font:600 clamp(2rem,6vw,3.4rem) 'Dancing Script',cursive;color:var(--pink)}
+#cal header p{font-style:italic;margin:6px 0 14px}
+.prog{width:min(420px,80vw);height:10px;border-radius:9px;background:#ffffff22;margin:auto;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .8s}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:14px;width:min(760px,100%);margin:26px 0}
+.day{aspect-ratio:1;border:2px solid var(--gold);border-radius:16px;font:600 1.9rem 'Dancing Script',cursive;color:#fff;cursor:pointer;background:linear-gradient(145deg,var(--cherry),#8e1b4a);position:relative;transition:transform .25s,box-shadow .25s}
+.day::after{content:"🎀";position:absolute;top:-10px;right:-6px;font-size:1.1rem}
+.day:hover{transform:translateY(-5px) rotate(-3deg);box-shadow:0 0 24px var(--gold)}
+.day.ready{animation:bounce 2s infinite}
+.day.opened{background:linear-gradient(145deg,#fff,var(--pink));color:var(--cherry);border-color:var(--rose)}
+.day.opened::after{content:"💖"}
+.day.locked{filter:grayscale(.6) brightness(.6);cursor:not-allowed}
+.day.shake{animation:shake .4s}
+@keyframes bounce{50%{transform:translateY(-6px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+footer{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:.85rem;opacity:.85}
+.link{background:none;border:0;color:var(--pink);text-decoration:underline;cursor:pointer;font:inherit}
+/* Música */
+#music{position:fixed;top:12px;right:12px;z-index:70;display:flex;align-items:center;gap:8px;background:#0006;padding:6px 10px;border-radius:30px}
+#mbtn{width:34px;height:34px;border-radius:50%;border:0;background:var(--rose);color:#fff;font-size:1.2rem;cursor:pointer}
+#mbtn.on{animation:note 1.2s infinite}#mbtn.off{opacity:.5}
+@keyframes note{50%{transform:translateY(-4px) rotate(12deg)}}
+#vol{width:80px;accent-color:var(--rose)}
+/* Modal */
+#modal{position:fixed;inset:0;z-index:50;background:#0009;display:flex;align-items:center;justify-content:center;padding:14px}
+.card{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;background:linear-gradient(160deg,#fff8fb,#ffe0ec);color:#4a1230;border:3px solid var(--gold);border-radius:22px;padding:28px 24px;text-align:center;animation:pop .5s}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+#close{position:absolute;top:10px;right:12px;border:0;background:none;font-size:1.3rem;color:var(--cherry);cursor:pointer}
+.card h3{font:600 2rem 'Dancing Script',cursive;color:var(--cherry);margin-bottom:12px}
+.txt{line-height:1.75;font-size:1.05rem;white-space:pre-line;animation:fade 1.2s}
+.fx{min-height:130px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;margin-bottom:12px;position:relative}
+.big{font-size:4.5rem;cursor:pointer;user-select:none;transition:transform .5s}
+.card .btn{font-size:1.1rem;padding:8px 24px}
+.card input[type=text]{padding:8px 12px;border-radius:20px;border:2px solid var(--rose);width:80%}
+.hint{font-size:.85rem;opacity:.7}
+/* FX individuales */
+.tulip{font-size:4.5rem;transform:scale(.3);filter:grayscale(1);transition:all 1.6s}.tulip.bloom{transform:scale(1.2);filter:none}
+.giraffe{position:relative;font-size:4.5rem;animation:bounce 1.6s infinite}
+.giraffe::before{content:"";position:absolute;top:-6px;left:18px;border:14px solid transparent;border-bottom:34px solid var(--cherry);border-top:0;transform:rotate(-12deg)}
+.star{position:absolute;border:0;background:none;font-size:1.5rem;cursor:pointer;filter:grayscale(1) opacity(.5);transition:.4s}
+.star.lit{filter:none;transform:scale(1.4);text-shadow:0 0 12px gold}
+.constel{position:relative;width:260px;height:230px;background:#1b1030;border-radius:16px}
+.ball{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd37a,#ff8a00 60%,#b34700);color:#c8281c;font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 12px #ff8a00;transition:.5s}
+.ball.glow{box-shadow:0 0 50px 18px #ffb347;transform:scale(1.15)}
+.box{font-size:5rem;cursor:pointer;transition:transform .5s}.box.open{transform:scale(1.3) rotate(8deg)}
+.garden{width:100%;height:170px;border-radius:14px;background:linear-gradient(#cfeeff,#fff 55%,#bfe8b0 56%);position:relative;cursor:pointer;overflow:hidden}
+.garden span,.hrt{position:absolute;animation:grow .6s;font-size:1.8rem}
+@keyframes grow{from{transform:scale(0)}}
+.hrt{font-size:.85rem;background:var(--pink);color:var(--cherry);border-radius:14px;padding:4px 10px;animation:rise 5s forwards}
+@keyframes rise{from{opacity:1;transform:translateY(60px)}to{opacity:0;transform:translateY(-90px)}}
+.env{font-size:5rem;cursor:pointer;transition:.6s}.env.open{transform:translateY(-10px) scale(1.2)}
+.wishstar{position:absolute;font-size:2rem;animation:shoot 1.6s forwards}
+@keyframes shoot{from{top:0;left:90%}to{top:100%;left:0;opacity:0}}
+.fly{position:fixed;z-index:80;pointer-events:none;animation:rise 1.8s forwards}
+/* Final */
+#finale{position:fixed;inset:0;z-index:55;background:#000;opacity:0;transition:opacity 4s;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;padding-bottom:6vh}
+#finale.dark{opacity:1;background:radial-gradient(#1b1030,#000)}
+.fstar{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 2s infinite alternate}
+@keyframes tw{to{opacity:.1}}
+.ftree{font-size:min(30vw,9rem);filter:drop-shadow(0 0 0 #ff0);transition:filter 3s}.ftree.lit{filter:drop-shadow(0 0 40px gold)}
+.fgift{position:absolute;bottom:12vh;font-size:5rem;cursor:pointer;left:-30%;transition:left 5s;animation:bounce 1.4s infinite}.fgift.in{left:calc(50% - 4.2rem)}
+.fmsg{position:absolute;top:10vh;font:600 clamp(1.6rem,5vw,2.4rem) 'Dancing Script',cursive;color:var(--pink);opacity:0;transition:opacity 2s;text-align:center;padding:0 14px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--cherry);padding:10px 22px;border-radius:30px;z-index:90;transition:transform .4s;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}

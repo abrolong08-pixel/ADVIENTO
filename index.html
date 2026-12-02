@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 días de magia para Nina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<!-- Bienvenida -->
+<section id="intro" class="screen">
+  <div class="moon"></div>
+  <div class="scene"><span class="tree">🎄</span><span class="house">🏡</span><span class="tree t2">🎄</span></div>
+  <div class="ground"></div>
+  <div class="introtext">
+    <h1 class="s1">Para la niña que hace que todos mis días sean especiales</h1>
+    <p class="s2">Nina, este diciembre preparé algo diferente para ti. Hay 24 pequeñas sorpresas esperando a ser descubiertas. Cada una tiene un pedacito de mi amor.</p>
+    <button id="enter" class="btn s3">Entrar a mi Navidad</button>
+  </div>
+</section>
+
+<!-- Calendario -->
+<main id="cal" class="screen hidden">
+  <header>
+    <h2>24 días de magia para Nina</h2>
+    <p>Cada día de diciembre tengo una pequeña razón más para enamorarme de ti.</p>
+    <div class="prog"><div id="bar"></div></div>
+    <small id="count"></small>
+  </header>
+  <div id="grid"></div>
+  <footer>
+    <label class="test"><input type="checkbox" id="testmode"> Modo de prueba (abrir todos los días)</label>
+    <button id="reset" class="link">Reiniciar progreso</button>
+  </footer>
+</main>
+
+<!-- Música -->
+<div id="music" class="hidden">
+  <button id="mbtn" title="Música ON/OFF" aria-label="Música">♪</button>
+  <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volumen">
+</div>
+
+<div id="modal" class="hidden"><div class="card"><button id="close" aria-label="Cerrar">✕</button><div id="mc"></div></div></div>
+<div id="finale" class="hidden"></div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
